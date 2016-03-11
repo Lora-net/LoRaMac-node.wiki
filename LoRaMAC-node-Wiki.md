@@ -1,6 +1,3 @@
-LoRaMAC-node Wiki
-=====================================
-
 The Wiki page will be updated as soon as new information is available.
 
 # 1. Roadmap
