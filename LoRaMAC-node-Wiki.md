@@ -12,7 +12,8 @@ The Wiki page will be updated as soon as new information is available.
 #### Release date:
 11.04.2016 - 22.04.2016
 #### Contents:
-* Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1.
+* Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1. Experimental implementation, as Class B specification isn't fully finalized yet.
+* Stop support for v3 wrapper implementation.
 
 ## 1.3 Release Version 5.1.0
 #### Release date:
