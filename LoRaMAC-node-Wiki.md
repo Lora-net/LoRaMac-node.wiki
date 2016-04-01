@@ -7,6 +7,7 @@ The Wiki page will be updated as soon as new information is available.
 #### Contents:
 * Update of STM32 Standard Peripheral Library to new STM32 HAL drivers library.
 * Only RTC-timer based time will be available from this version on.
+* Change time base from microseconds to milliseconds.
 
 ## 1.2 Release Version 5.0.0
 #### Release date:
