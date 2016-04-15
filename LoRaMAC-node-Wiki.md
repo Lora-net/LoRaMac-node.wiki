@@ -3,36 +3,37 @@ The Wiki page will be updated as soon as new information is available.
 # 1. Roadmap
 ## 1.1 Release Version 4.2.0
 #### Release date:
-01.04.2016 - 11.04.2016
+18.04.2016 - 22.04.2016
 #### Contents:
 * Update of STM32 Standard Peripheral Library to new STM32 HAL drivers library.
 * Only RTC-timer based time will be available from this version on.
 * Change time base from microseconds to milliseconds.
 
-## 1.2 Release Version 5.0.0
+#### Progress:
+* Date: 15.04.2016
+* Related branch: develop
+* Under investigation: compliance test reports a Packet error rate ( PER ) problem.
+
+## 1.2 Release Version 4.3.0
 #### Release date:
-11.04.2016 - 22.04.2016
+02.05.2016 - 06.05.2016
 #### Contents:
+* Update to LoRaWAN Specification v1.0.RevB.
+* Push preliminary version of Class B implementation on the develop branch.
+
+## 1.3 Release Version 5.0.0
+#### Release date:
+16.05.2016 - 20.05.2016
+#### Contents:
+* Update to LoRaWAN Specification v1.1
 * Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1. Experimental implementation, as Class B specification isn't fully finalized yet.
 * Stop support for v3 wrapper implementation.
 
-## 1.3 Release Version 5.1.0
+## 1.4 Release Version 5.1.0
 #### Release date:
-22.04.2016 - 29.04.2016
+23.05.2016 - 27.05.2016
 #### Contents:
 * Implementation of China 779-787MHz ISM band.
-
-## 1.4 Release Version x.x.x
-#### Release date:
-As soon as the LoRaWAN Specification v1.0.RevB is released.
-#### Contents:
-* Update to LoRaWAN Specification v1.0.RevB.
-
-## 1.5 Release Version x.x.x
-#### Release date:
-As soon as the LoRaWAN Specification v1.1 is released.
-#### Contents:
-* Update to LoRaWAN Specification v1.1
 
 # 2. API Documentation
 
@@ -59,4 +60,3 @@ The repository contains different branches:
 * feature
 
   A feature branch reflects the development process on a specific feature. The repository might contain several feature branches. If a feature is ready, the related feature branch will be merged into the develop branch.
-
