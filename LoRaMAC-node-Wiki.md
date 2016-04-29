@@ -33,7 +33,8 @@ The Wiki page will be updated as soon as new information is available.
 #### Release date:
 23.05.2016 - 27.05.2016
 #### Contents:
-* Implementation of China 779-787MHz ISM band.
+* Implementation of Chinese 470-510MHz band.
+* Implementation of Australian 915-928MHz band.
 
 # 2. API Documentation
 
