@@ -3,27 +3,44 @@ The Wiki page will be updated as soon as new information is available.
 # 1. Roadmap
 ## 1.1 Release Version 4.2.0
 #### Release date:
-18.04.2016 - 22.04.2016
+13.05.2016
 #### Contents:
 * Update of STM32 Standard Peripheral Library to new STM32 HAL drivers library.
 * Only RTC-timer based time will be available from this version on.
 * Change time base from microseconds to milliseconds.
 
-#### Progress:
-* Date: 15.04.2016
-* Related branch: develop
-* Under investigation: compliance test reports a Packet error rate ( PER ) problem.
+#### Status:
+* The version has passed all compliance tests.
+* Released.
+
 
 ## 1.2 Release Version 4.3.0
 #### Release date:
-02.05.2016 - 06.05.2016
+30.05.2016 - 03.06.2016
 #### Contents:
-* Update to LoRaWAN Specification v1.0.RevB.
+* Update to LoRaWAN Specification v1.0.1 ( v1.0.RevB ).
 * Push preliminary version of Class B implementation on the develop branch.
+
+#### Status ( 13.05.2016 ):
+* Available on develop branch.
+* Fixed:
+  * Guarantee a maximum time on air.
+  * Correct JoinAccept MIC.
+  * Remove possibility to not encrypt the payload.
+  * Corrected the channels impacted by ChMask.
+  * Update DR offset table.
+  * Make the RxTimingSetupAns and RxParamSetupAns sticky.
+  * Correct maximum payload size for DR2 in NA.
+  * Preamble length on EU band.
+  * Retransmissions back-off.
+* In progress:
+  * Simplify RTC timer implementation.
+  * Wait for feedback from the LoRa Alliance regarding the back-off algorithm.
+  * Testing in progress. Run compliance tests starting at 17.05.2016.
 
 ## 1.3 Release Version 5.0.0
 #### Release date:
-16.05.2016 - 20.05.2016
+06.06.2016 - 17.06.2016
 #### Contents:
 * Update to LoRaWAN Specification v1.1
 * Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1. Experimental implementation, as Class B specification isn't fully finalized yet.
@@ -31,7 +48,7 @@ The Wiki page will be updated as soon as new information is available.
 
 ## 1.4 Release Version 5.1.0
 #### Release date:
-23.05.2016 - 27.05.2016
+20.06.2016 - 30.06.2016
 #### Contents:
 * Implementation of Chinese 470-510MHz band.
 * Implementation of Australian 915-928MHz band.
