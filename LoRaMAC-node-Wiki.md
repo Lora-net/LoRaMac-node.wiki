@@ -16,12 +16,12 @@ The Wiki page will be updated as soon as new information is available.
 
 ## 1.2 Release Version 4.3.0
 #### Release date:
-30.05.2016 - 03.06.2016
+10.06.2016 - 17.06.2016
 #### Contents:
 * Update to LoRaWAN Specification v1.0.1 ( v1.0.RevB ).
 * Push preliminary version of Class B implementation on the develop branch.
 
-#### Status ( 13.05.2016 ):
+#### Status ( 10.06.2016 ):
 * Available on develop branch.
 * Fixed:
   * Guarantee a maximum time on air.
@@ -33,10 +33,10 @@ The Wiki page will be updated as soon as new information is available.
   * Correct maximum payload size for DR2 in NA.
   * Preamble length on EU band.
   * Retransmissions back-off.
-* In progress:
   * Simplify RTC timer implementation.
   * Wait for feedback from the LoRa Alliance regarding the back-off algorithm.
-  * Testing in progress. Run compliance tests starting at 17.05.2016.
+* In progress:
+  * Waiting for results of the compliance test houses.
 
 ## 1.3 Release Version 5.0.0
 #### Release date:
