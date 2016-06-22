@@ -16,42 +16,36 @@ The Wiki page will be updated as soon as new information is available.
 
 ## 1.2 Release Version 4.3.0
 #### Release date:
-10.06.2016 - 17.06.2016
+22.06.2016
 #### Contents:
-* Update to LoRaWAN Specification v1.0.1 ( v1.0.RevB ).
-* Push preliminary version of Class B implementation on the develop branch.
+* Update to LoRaWAN Specification v1.0.1.
+* Push experimental version of Class B implementation on the branch feature/class_b. Based on LoRaWAN Specification v1.1 experimental Class B Specification.
+* Guarantee a maximum time on air.
+* Correct JoinAccept MIC.
+* Remove possibility to not encrypt the payload.
+* Corrected the channels impacted by ChMask.
+* Update DR offset table.
+* Make the RxTimingSetupAns and RxParamSetupAns sticky.
+* Correct maximum payload size for DR2 in NA.
+* Preamble length on EU band.
+* Retransmissions back-off.
+* Simplify RTC timer implementation.
 
-#### Status ( 10.06.2016 ):
-* Available on develop branch.
-* Fixed:
-  * Guarantee a maximum time on air.
-  * Correct JoinAccept MIC.
-  * Remove possibility to not encrypt the payload.
-  * Corrected the channels impacted by ChMask.
-  * Update DR offset table.
-  * Make the RxTimingSetupAns and RxParamSetupAns sticky.
-  * Correct maximum payload size for DR2 in NA.
-  * Preamble length on EU band.
-  * Retransmissions back-off.
-  * Simplify RTC timer implementation.
-  * Wait for feedback from the LoRa Alliance regarding the back-off algorithm.
-* In progress:
-  * Waiting for results of the compliance test houses.
+#### Status:
+* The version has passed all compliance tests.
+* Released.
+
 
 ## 1.3 Release Version 5.0.0
 #### Release date:
-06.06.2016 - 17.06.2016
+Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 #### Contents:
-* Update to LoRaWAN Specification v1.1
-* Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1. Experimental implementation, as Class B specification isn't fully finalized yet.
-* Stop support for v3 wrapper implementation.
-
-## 1.4 Release Version 5.1.0
-#### Release date:
-20.06.2016 - 30.06.2016
-#### Contents:
+* Update to LoRaWAN Specification v1.1.
+* Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1.
 * Implementation of Chinese 470-510MHz band.
 * Implementation of Australian 915-928MHz band.
+* Stop support for v3 wrapper implementation.
+
 
 # 2. API Documentation
 
