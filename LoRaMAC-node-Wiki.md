@@ -1,57 +1,8 @@
-The Wiki page will be updated as soon as new information is available.
-
-# 1. Roadmap
-## 1.1 Release Version 4.2.0
-#### Release date:
-13.05.2016
-#### Contents:
-* Update of STM32 Standard Peripheral Library to new STM32 HAL drivers library.
-* Only RTC-timer based time will be available from this version on.
-* Change time base from microseconds to milliseconds.
-
-#### Status:
-* The version has passed all compliance tests.
-* Released.
-
-
-## 1.2 Release Version 4.3.0
-#### Release date:
-22.06.2016
-#### Contents:
-* Update to LoRaWAN Specification v1.0.1.
-* Push experimental version of Class B implementation on the branch feature/class_b. Based on LoRaWAN Specification v1.1 experimental Class B Specification.
-* Guarantee a maximum time on air.
-* Correct JoinAccept MIC.
-* Remove possibility to not encrypt the payload.
-* Corrected the channels impacted by ChMask.
-* Update DR offset table.
-* Make the RxTimingSetupAns and RxParamSetupAns sticky.
-* Correct maximum payload size for DR2 in NA.
-* Preamble length on EU band.
-* Retransmissions back-off.
-* Simplify RTC timer implementation.
-
-#### Status:
-* The version has passed all compliance tests.
-* Released.
-
-
-## 1.3 Release Version 5.0.0
-#### Release date:
-Approximately two weeks after the release of the LoRaWAN Specification 1.1.
-#### Contents:
-* Update to LoRaWAN Specification v1.1.
-* Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1.
-* Implementation of Chinese 470-510MHz band.
-* Implementation of Australian 915-928MHz band.
-* Stop support for v3 wrapper implementation.
-
-
-# 2. API Documentation
+# API Documentation
 
 A Doxygen documentation is available at: http://stackforce.github.io/LoRaMac-doc/.
 
-# 3. Repository Branches
+# Repository Branches
 
 The workflow of the repository applies to the gitflow workflow. For detailed information, please take a look at: https://github.com/nvie/gitflow or http://nvie.com/posts/a-successful-git-branching-model/.
 
