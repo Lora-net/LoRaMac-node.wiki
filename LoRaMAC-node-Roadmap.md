@@ -14,7 +14,7 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 
 ## Release Version 4.4.0
 #### Release date:
-* Available on develop branch at 02.12.2016
+* Available on develop branch at the end of 2016.
 * The implementation will be checked for compliance as soon as
 the compliance tests of LoRaWAN Specification v1.0.2 are available. When the
 stack passed all tests, we merge the develop branch into the master branch.
@@ -23,11 +23,23 @@ stack passed all tests, we merge the develop branch into the master branch.
 * Update to LoRaWAN Specification v1.0.2.
 * Implementation of Chinese 470-510MHz band.
 * Implementation of Australian 915-928MHz band.
-* Stop support for v3 wrapper implementation.
 
 #### Status:
 * In progress.
 * Implementation of Chinese 470-510MHz band available on develop branch.
+
+***
+
+## Release Version 4.3.1
+#### Release date:
+* Available at the end of 2016.
+
+#### Contents:
+* US915 compliance according to LoRaWAN Specification v1.0.1.
+* Stop support for v3 wrapper implementation.
+
+#### Status:
+* In progress.
 
 ***
 
