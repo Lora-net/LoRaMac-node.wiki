@@ -23,6 +23,8 @@ stack passed all tests, we merge the develop branch into the master branch.
 * Update to LoRaWAN Specification v1.0.2.
 * Implementation of Chinese 470-510MHz band.
 * Implementation of Australian 915-928MHz band.
+* Implementation of AS 923MHz band.
+* Implementation of South Korea 920-923MHz band.
 
 #### Status:
 * In progress.
