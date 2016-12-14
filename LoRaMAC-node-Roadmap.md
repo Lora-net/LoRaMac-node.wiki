@@ -14,7 +14,7 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 
 ## Release Version 4.4.0
 #### Release date:
-* Available on develop branch at the end of 2016.
+* Available on develop branch at the end of January 2017.
 * The implementation will be checked for compliance as soon as
 the compliance tests of LoRaWAN Specification v1.0.2 are available. When the
 stack passed all tests, we merge the develop branch into the master branch.
@@ -34,7 +34,7 @@ stack passed all tests, we merge the develop branch into the master branch.
 
 ## Release Version 4.3.1
 #### Release date:
-* Available at the end of 2016.
+* Available at the end of January 2017.
 
 #### Contents:
 * US915 compliance according to LoRaWAN Specification v1.0.1.
