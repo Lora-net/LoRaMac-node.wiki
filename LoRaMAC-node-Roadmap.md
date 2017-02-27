@@ -34,14 +34,15 @@ stack passed all tests, we merge the develop branch into the master branch.
 
 ## Release Version 4.3.1
 #### Release date:
-* Available at the end of January 2017.
+27.02.2017
 
 #### Contents:
 * US915 compliance according to LoRaWAN Specification v1.0.1.
 * Stop support for v3 wrapper implementation.
 
 #### Status:
-* In progress.
+* The version has passed all compliance tests (EU868 and US915).
+* Released.
 
 ***
 
