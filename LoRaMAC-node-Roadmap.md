@@ -14,10 +14,8 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 
 ## Release Version 4.4.0
 #### Release date:
-* Available on develop branch at the end of January 2017.
-* The implementation will be checked for compliance as soon as
-the compliance tests of LoRaWAN Specification v1.0.2 are available. When the
-stack passed all tests, we merge the develop branch into the master branch.
+* Compliance tests are in progress. The version will be released if the implementation
+passed all compliance tests.
 
 #### Contents:
 * Update to LoRaWAN Specification v1.0.2.
@@ -25,10 +23,20 @@ stack passed all tests, we merge the develop branch into the master branch.
 * Implementation of Australian 915-928MHz band.
 * Implementation of AS 923MHz band.
 * Implementation of South Korea 920-923MHz band.
+* Implementation of India 865Hz band.
 
 #### Status:
-* In progress.
-* Implementation of Chinese 470-510MHz band available on develop branch.
+* Available on feature/v4.4.0 branch.
+* Compliance tests are in progress.
+* Implementation of Chinese 470-510MHz band available on feature/v4.4.0 branch.
+* Implementation of Australian 915-928MHz band available on feature/v4.4.0 branch.
+* Implementation of AS 923MHz band available on feature/v4.4.0 branch.
+* Implementation of South Korea 920-923MHz band available on feature/v4.4.0 branch.
+* Implementation of India 865Hz band available on feature/v4.4.0 branch.
+
+#### Known Issues:
+* RX problem in IN 865MHz band.
+* After some time, nodes operating in KR920 and AS923 bands stop sending uplinks.
 
 ***
 
