@@ -19,24 +19,22 @@ passed all compliance tests.
 
 #### Contents:
 * Update to LoRaWAN Specification v1.0.2.
-* Implementation of Chinese 470-510MHz band.
-* Implementation of Australian 915-928MHz band.
-* Implementation of AS 923MHz band.
-* Implementation of South Korea 920-923MHz band.
-* Implementation of India 865Hz band.
+* Add new regions according to LoRaWAN_Regional_Parameters_v1_0-20161012_1397_1-2.pdf
+* Update Europe 863-870MHz and US 902-928MHz regions.
+* Implementation of Chinese 470-510MHz region.
+* Implementation of Australian 915-928MHz region.
+* Implementation of AS 923MHz region.
+* Implementation of South Korea 920-923MHz region.
+* Implementation of India 865MHz region.
 
 #### Status:
 * Available on feature/v4.4.0 branch.
 * Compliance tests are in progress.
-* Implementation of Chinese 470-510MHz band available on feature/v4.4.0 branch.
-* Implementation of Australian 915-928MHz band available on feature/v4.4.0 branch.
-* Implementation of AS 923MHz band available on feature/v4.4.0 branch.
-* Implementation of South Korea 920-923MHz band available on feature/v4.4.0 branch.
-* Implementation of India 865Hz band available on feature/v4.4.0 branch.
+* Implementation of all regions is available on feature/v4.4.0 branch.
 
 #### Known Issues:
-* RX problem in IN 865MHz band.
-* After some time, nodes operating in KR920 and AS923 bands stop sending uplinks.
+* RX problem in IN 865MHz region.
+* After some time, nodes operating in KR920 and AS923 regions stop sending uplinks.
 
 ***
 
