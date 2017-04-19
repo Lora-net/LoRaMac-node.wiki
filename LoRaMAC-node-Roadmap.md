@@ -1,5 +1,9 @@
 The Wiki page will be updated as soon as new information is available.
 
+## Roadmap
+
+[[images/roadmap.png]]
+
 ## Release Version 5.0.0
 #### Release date:
 Approximately two weeks after the release of the LoRaWAN Specification 1.1.
@@ -19,22 +23,50 @@ passed all compliance tests.
 
 #### Contents:
 * Update to LoRaWAN Specification v1.0.2.
-* Add new regions according to LoRaWAN_Regional_Parameters_v1_0-20161012_1397_1-2.pdf
-* Update Europe 863-870MHz and US 902-928MHz regions.
-* Implementation of Chinese 470-510MHz region.
-* Implementation of Australian 915-928MHz region.
-* Implementation of AS 923MHz region.
-* Implementation of South Korea 920-923MHz region.
-* Implementation of India 865MHz region.
+* Current version is based on LoRaWAN_Regional_Parameters_v1_0-20161012_1397_1.pdf document.
+* Implementation of Chinese 470-510MHz band.
+* Implementation of Australian 915-928MHz band.
+* Implementation of AS923MHz band.
+* Implementation of South Korea 920-923MHz band.
+* Implementation of India 865Hz band.
+
+#### Compliance Test Status:
+
+| Region        | Verdict       | Comments      |
+| ------------- |:-------------:|:-------------:|
+| EU868         | <font color='green'>PASS</font> | - |
+| US915         | <font color='green'>PASS</font> | - |
+| CN779         | <font color='orange'>In Progress</font> | - |
+| EU433         | <font color='orange'>In Progress</font> | - |
+| AU915         | <font color='orange'>In Progress</font> | - |
+| CN470         | <font color='orange'>In Progress</font> | - |
+| AS923         | <font color='orange'>In Progress</font> | - |
+| KR920         | <font color='orange'>In Progress</font> | - |
+| IN865         | <font color='orange'>In Progress</font> | Part of v1.1 draft |
 
 #### Status:
-* Available on feature/v4.4.0 branch.
+* Available on develop branch.
 * Compliance tests are in progress.
-* Implementation of all regions is available on feature/v4.4.0 branch.
 
-#### Known Issues:
-* RX problem in IN 865MHz region.
-* After some time, nodes operating in KR920 and AS923 regions stop sending uplinks.
+***
+
+## Release Version 4.3.2 ( **Last version which is based on LoRaWAN v1.0.1** )
+#### Release date:
+19.04.2017
+
+#### Contents:
+* Compliance according to LoRaWAN Specification v1.0.1.
+* Bug fixes for version 4.3.1.
+
+#### Compliance Test Status:
+
+| Region        | Verdict       |
+| ------------- |:-------------:|
+| EU868         | <font color='green'>PASS</font> |
+| US915         | <font color='green'>PASS</font> |
+
+#### Status:
+* Released.
 
 ***
 
