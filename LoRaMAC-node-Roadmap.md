@@ -45,7 +45,6 @@ passed all compliance tests.
 | IN865         | <font color='orange'>In Progress</font> | Part of v1.1 draft |
 
 #### Status:
-* Available on develop branch.
 * Compliance tests are in progress.
 
 ***
