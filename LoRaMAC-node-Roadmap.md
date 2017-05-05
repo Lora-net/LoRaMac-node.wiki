@@ -46,6 +46,7 @@ passed all compliance tests.
 
 #### Status:
 * Compliance tests are in progress.
+* This version is available on the develop branch now. We have merged the feature/v4.4.0 into the develop branch.
 
 ***
 
