@@ -23,7 +23,7 @@ passed all compliance tests.
 
 #### Contents:
 * Update to LoRaWAN Specification v1.0.2.
-* Current version is based on LoRaWAN_Regional_Parameters_v1_0-20161012_1397_1.pdf document.
+* Current version is based on LoRaWAN_Regional_Parameters_v1.0.2rB-1.pdf document.
 * Implementation of Chinese 470-510MHz band.
 * Implementation of Australian 915-928MHz band.
 * Implementation of AS923MHz band.
