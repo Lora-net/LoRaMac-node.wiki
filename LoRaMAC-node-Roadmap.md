@@ -16,14 +16,45 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 
 ***
 
-## Release Version 4.4.0
+## Release Version 4.4.2
 #### Release date:
-* Compliance tests are in progress. The version will be released if the implementation
-passed all compliance tests.
+-
 
 #### Contents:
-* Update to LoRaWAN Specification v1.0.2.
-* Current version is based on LoRaWAN_Regional_Parameters_v1.0.2rB-1.pdf document.
+* Fix reported issues.
+* ClassB feature merge to develop
+* Add support for Secure Elements.
+
+#### Compliance Test Status:
+-
+
+#### Status:
+-
+
+***
+
+## Release Version 4.4.1
+#### Release date:
+-
+
+#### Contents:
+* Fix reported issues.
+* Addition of a new platform
+
+#### Compliance Test Status:
+
+#### Status:
+-
+
+***
+
+## Release Version 4.4.0
+#### Release date:
+08.09.2017
+
+#### Contents:
+* Update to "LoRaWAN Specification v1.0.2".
+* Current version is based on "LoRaWAN Regional Parameters v1.0.2rB" document.
 * Implementation of Chinese 470-510MHz band.
 * Implementation of Australian 915-928MHz band.
 * Implementation of AS923MHz band.
@@ -32,21 +63,20 @@ passed all compliance tests.
 
 #### Compliance Test Status:
 
-| Region        | Verdict       | Comments      |
-| ------------- |:-------------:|:-------------:|
-| EU868         | <font color='green'>PASS</font> | - |
-| US915         | <font color='green'>PASS</font> | - |
-| CN779         | <font color='orange'>In Progress</font> | - |
-| EU433         | <font color='orange'>In Progress</font> | - |
-| AU915         | <font color='orange'>In Progress</font> | - |
-| CN470         | <font color='orange'>In Progress</font> | - |
-| AS923         | <font color='orange'>In Progress</font> | - |
-| KR920         | <font color='orange'>In Progress</font> | - |
-| IN865         | <font color='orange'>In Progress</font> | Part of v1.1 draft |
+| Region        | Verdict       | # Test houses | Comments      |
+| ------------- |:-------------:|:-------------:|:--------------|
+| EU868         | <font color='green'>PASS</font> | 2 | - |
+| US915         | <font color='green'>PASS</font> | 2 | - |
+| CN779         | <font color='orange'>Partial PASS</font> | 1 | No certification specification - tests based on EU868 certification - All tests PASS except 1. Join Accept Rx2 parameters not being applied (under investigation) |
+| EU433         | <font color='green'>PASS</font> | 1 | No certification specification - tests based on EU868 certification |
+| AU915         | <font color='orange'>Not tested yet</font> | 0 | No certification specification |
+| CN470         | <font color='orange'>Not tested yet</font> | 0 | No certification specification |
+| AS923         | <font color='green'>PASS</font> | 2 | - |
+| KR920         | <font color='green'>PASS</font> | 1 | As of today only one test house has sent a report. We decided to perform the release anyway |
+| IN865         | <font color='orange'>PASS</font> | 1 | No certification specification - tests based on EU868 certification |
 
 #### Status:
-* Compliance tests are in progress.
-* This version is available on the develop branch now. We have merged the feature/v4.4.0 into the develop branch.
+* Released.
 
 ***
 
