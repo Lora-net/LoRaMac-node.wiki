@@ -72,7 +72,7 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 | AU915         | <font color='orange'>Not tested yet</font> | 0 | No certification specification |
 | CN470         | <font color='orange'>Not tested yet</font> | 0 | No certification specification |
 | AS923         | <font color='green'>PASS</font> | 2 | - |
-| KR920         | <font color='green'>PASS</font> | 1 | As of today only one test house has sent a report. We decided to perform the release anyway |
+| KR920         | <font color='green'>PASS</font> | 2 | |
 | IN865         | <font color='orange'>PASS</font> | 1 | No certification specification - tests based on EU868 certification |
 
 #### Status:
