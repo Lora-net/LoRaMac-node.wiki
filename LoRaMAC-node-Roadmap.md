@@ -46,6 +46,7 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
   * TX datarate used after join accept [#251]
   * Rx2Channel.Datarate never takes into account [#250]
   * Antenna gain clobbered during joins [#312]
+  * sequence of callback calls [#327]
 * Addition of a new platform
 * Remove interrupt driven events
 * Add a notification to inform the application layer to perform an uplink as soon as possible.
