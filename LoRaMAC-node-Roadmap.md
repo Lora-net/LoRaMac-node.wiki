@@ -39,14 +39,7 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 
 #### Contents:
 * Fix reported issues:
-  * MAC commands do not get flushed on tx [#310]
-  * CalculateBackOff is called twice for delayed transmissions? [#282]
-  * Any plans to add a flag to prevent delayed transmissions (EU868 duty cycle) [#296]
-  * class c & rx2 & crc bad [#283]
-  * TX datarate used after join accept [#251]
-  * Rx2Channel.Datarate never takes into account [#250]
-  * Antenna gain clobbered during joins [#312]
-  * sequence of callback calls [#327]
+  * Please refer to [Release Version 4.4.1](https://github.com/Lora-net/LoRaMac-node/milestone/1)
 * Addition of a new platform
 * Remove interrupt driven events
 * Add a notification to inform the application layer to perform an uplink as soon as possible.
