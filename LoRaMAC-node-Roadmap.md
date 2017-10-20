@@ -6,7 +6,8 @@ The Wiki page will be updated as soon as new information is available.
 
 ## Release Version 5.0.0
 #### Release date:
-Approximately two weeks after the release of the LoRaWAN Specification 1.1.
+-
+
 #### Contents:
 * Update to LoRaWAN Specification v1.1.
 * Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1.
