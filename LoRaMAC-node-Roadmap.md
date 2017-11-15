@@ -22,9 +22,7 @@ The Wiki page will be updated as soon as new information is available.
 -
 
 #### Contents:
-* Fix reported issues.
-* ClassB feature merge to develop
-* Add support for Secure Elements.
+Please refer to [Release Version 4.4.2](https://github.com/Lora-net/LoRaMac-node/milestone/2)
 
 #### Compliance Test Status:
 -
