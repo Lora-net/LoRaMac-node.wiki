@@ -25,12 +25,12 @@ The second layer is called LoRaMacCrypto Module and defines a  API to perform al
 #### Hard or Software basic Secure Element
 The following figure shows how the layers work with each other. The architecture on the left side shows the case of a pure software implementation. On the right side it shows a combination with a secure element device.
 
-![common architecture](./images/architecture_common.svg)
+![common architecture](/images/architecture_common.png)
 
 #### Advanced Secure Element 
 The new architecture also allows to integrate a more advanced Secure Element which undertake other tasks such as the preparation of messages. The following figure shows greatest considered scope of functionality.
 
-![advanced architecture](./images/architecture_advanced.svg)
+![advanced architecture](/images/architecture_advanced.png)
 
 ### Repository Structure
 The file-directory tree of the stack repository shows where you can find the related files. 
