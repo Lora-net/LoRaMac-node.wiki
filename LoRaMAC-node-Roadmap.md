@@ -2,7 +2,7 @@ The Wiki page will be updated as soon as new information is available.
 
 ## Roadmap
 
-[[images/roadmap.png]]
+![Roadmap](images/roadmap.png)
 
 ## Release Version 5.0.0
 #### Release date:
@@ -72,7 +72,7 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 | AU915         | <font color='orange'>Not tested yet</font> | 0 | No certification specification |
 | CN470         | <font color='orange'>Not tested yet</font> | 0 | No certification specification |
 | AS923         | <font color='green'>PASS</font> | 2 | - |
-| KR920         | <font color='green'>PASS</font> | 2 | |
+| KR920         | <font color='green'>PASS</font> | 2 | - |
 | IN865         | <font color='orange'>PASS</font> | 1 | No certification specification - tests based on EU868 certification |
 
 #### Status:
