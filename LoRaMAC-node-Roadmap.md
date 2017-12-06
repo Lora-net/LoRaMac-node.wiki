@@ -6,7 +6,8 @@ The Wiki page will be updated as soon as new information is available.
 
 ## Release Version 5.0.0
 #### Release date:
-Approximately two weeks after the release of the LoRaWAN Specification 1.1.
+-
+
 #### Contents:
 * Update to LoRaWAN Specification v1.1.
 * Class B implementation for EU 863-870MHz ISM band and US 902-928MHz ISM band according to LoRaWAN Specification v1.1.
@@ -21,9 +22,7 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 -
 
 #### Contents:
-* Fix reported issues.
-* ClassB feature merge to develop
-* Add support for Secure Elements.
+Please refer to [Release Version 4.4.2](https://github.com/Lora-net/LoRaMac-node/milestone/2)
 
 #### Compliance Test Status:
 -
@@ -38,8 +37,11 @@ Approximately two weeks after the release of the LoRaWAN Specification 1.1.
 -
 
 #### Contents:
-* Fix reported issues.
+* Fix reported issues:
+  * Please refer to [Release Version 4.4.1](https://github.com/Lora-net/LoRaMac-node/milestone/1)
 * Addition of a new platform
+* Remove interrupt driven events
+* Add a notification to inform the application layer to perform an uplink as soon as possible.
 
 #### Compliance Test Status:
 
