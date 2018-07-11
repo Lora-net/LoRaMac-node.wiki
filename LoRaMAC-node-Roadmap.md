@@ -101,11 +101,11 @@
 | EU868         | <font color='green'>PASS</font> | 2 | - |
 | US915         | <font color='green'>PASS</font> | 2 | - |
 | CN779         | <font color='green'>PASS</font> | 1 | No certification specification - tests based on EU868 certification |
-| EU433         | <font color='orange'>Not tested</font> | 1 | No certification specification - tests based on EU868 certification |
-| AU915         | <font color='green'>PASS</font> | 0 | No certification specification - tests based on US915 certification |
+| EU433         | <font color='orange'>PASS</font> | 1 | No certification specification - tests based on EU868 certification |
+| AU915         | <font color='orange'>PASS</font> | 0 | No certification specification - tests based on US915 certification |
 | CN470         | <font color='orange'>Not tested</font> | 0 | No certification specification |
 | AS923         | <font color='green'>PASS</font> | 2 | - |
-| KR920         | <font color='green'>PASS</font> | 1 | - |
+| KR920         | <font color='orange'>PASS</font> | 1 | - |
 | IN865         | <font color='green'>PASS</font> | 2 | - |
 
 #### Status
