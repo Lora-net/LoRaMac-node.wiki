@@ -1,6 +1,6 @@
 # The Wiki page will be updated as soon as new information is available
 
-## Roadmap (to be updated)
+## Roadmap
 
 ![Roadmap](images/roadmap.png)
 
