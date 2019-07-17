@@ -109,153 +109,9 @@ The file-directory tree of the stack repository shows where you can find the rel
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include "utilities.h"
 #include "LoRaMacTypes.h"
 #include "LoRaMacMessageTypes.h"
-
-
-
-/*!
- * Start value for unicast keys enumeration
- */
-#define LORAMAC_CRYPTO_UNICAST_KEYS     0
-
-/*!
- * Start value for multicast keys enumeration
- */
-#define LORAMAC_CRYPTO_MULITCAST_KEYS   127
-
-/*!
- * LoRaMac Crypto key identifier
- */
-typedef enum eKeyIdentifier
-{
-    /*!
-     * Application root key
-     */
-    APP_KEY = 0,
-    /*!
-     * Network root key
-     */
-    NWK_KEY,
-    /*!
-     * Join session integrity key
-     */
-    J_S_INT_KEY,
-    /*!
-     * Join session encryption key
-     */
-    J_S_ENC_KEY,
-    /*!
-     * Forwarding Network session integrity key
-     */
-    F_NWK_S_INT_KEY,
-    /*!
-     * Serving Network session integrity key
-     */
-    S_NWK_S_INT_KEY,
-    /*!
-     * Network session encryption key
-     */
-    NWK_S_ENC_KEY,
-    /*!
-     * Application session key
-     */
-    APP_S_KEY,
-    /*!
-     * Multicast key encryption key
-     */
-    MC_KE_KEY = LORAMAC_CRYPTO_MULITCAST_KEYS,
-    /*!
-     * Multicast root key index 0
-     */
-    MC_KEY_0,
-    /*!
-     * Multicast Application session key index 0
-     */
-    MC_APP_S_KEY_0,
-    /*!
-     * Multicast Network session key index 0
-     */
-    MC_NWK_S_KEY_0,
-    /*!
-     * Multicast root key index 1
-     */
-    MC_KEY_1,
-    /*!
-     * Multicast Application session key index 1
-     */
-    MC_APP_S_KEY_1,
-    /*!
-     * Multicast Network session key index 1
-     */
-    MC_NWK_S_KEY_1,
-    /*!
-     * Multicast root key index 2
-     */
-    MC_KEY_2,
-    /*!
-     * Multicast Application session key index 2
-     */
-    MC_APP_S_KEY_2,
-    /*!
-     * Multicast Network session key index 2
-     */
-    MC_NWK_S_KEY_2,
-    /*!
-     * Multicast root key index 3
-     */
-    MC_KEY_3,
-    /*!
-     * Multicast Application session key index 3
-     */
-    MC_APP_S_KEY_3,
-    /*!
-     * Multicast Network session key index 3
-     */
-    MC_NWK_S_KEY_3,
-    /*!
-     * No Key
-     */
-    NO_KEY,
-}KeyIdentifier_t;
-
-/*!
- * LoRaMac Crypto join-request / rejoin type identifier
- */
-typedef enum eJoinReqIdentifier
-{
-    /*!
-     * Rejoin type 0
-     */
-    RE_JOIN_REQ_0 = 0x00,
-    /*!
-     * Rejoin type 1
-     */
-    RE_JOIN_REQ_1 = 0x01,
-    /*!
-     * Rejoin type 2
-     */
-    RE_JOIN_REQ_2 = 0x02,
-    /*!
-     * Join-request
-     */
-    JOIN_REQ = 0xFF,
-}JoinReqIdentifier_t;
-
-/*!
- * LoRaWAN specification version
- */
-typedef enum eLoRaWANSpecVersion
-{
-    /*!
-     * Version 1.0.2
-     */
-    V1_0_2 = 0,
-    /*!
-     * Version 1.1.0
-     */
-    V1_1_0 = 1,
-}LoRaWANSpecVersion_t;
 
 /*!
  * LoRaMac Cryto Status
@@ -283,9 +139,21 @@ typedef enum eLoRaMacCryptoStatus
      */
     LORAMAC_CRYPTO_FAIL_RJCOUNT0_OVERFLOW,
     /*!
-     * FCntUp/Down check failed
+     * FCNT_ID is not supported
      */
-    LORAMAC_CRYPTO_FAIL_FCNT,
+    LORAMAC_CRYPTO_FAIL_FCNT_ID,
+    /*!
+     * FCntUp/Down check failed (new FCnt is smaller than previous one)
+     */
+    LORAMAC_CRYPTO_FAIL_FCNT_SMALLER,
+    /*!
+     * FCntUp/Down check failed (duplicated)
+     */
+    LORAMAC_CRYPTO_FAIL_FCNT_DUPLICATED,
+    /*!
+     * MAX_GAP_FCNT check failed
+     */
+    LORAMAC_CRYPTO_FAIL_MAX_GAP_FCNT,
     /*!
      * Not allowed parameter value
      */
@@ -338,105 +206,134 @@ typedef enum eLoRaMacCryptoStatus
  * crypto module context.
  *
  */
-typedef void ( *EventNvmCtxChanged )( void );
+typedef void ( *LoRaMacCryptoNvmEvent )( void );
 
 /*!
  * Initialization of LoRaMac Crypto module
  * It sets initial values of volatile variables and assigns the non-volatile context.
  *
- * \param[IN]     version             - LoRaWAN specification Version
  * \param[IN]     cryptoNvmCtxChanged - Callback function which will be called  when the
  *                                      non-volatile context have to be stored.
  * \retval                            - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoInit( LoRaWANSpecVersion_t version, EventNvmCtxChanged cryptoNvmCtxChanged );
+LoRaMacCryptoStatus_t LoRaMacCryptoInit( LoRaMacCryptoNvmEvent cryptoNvmCtxChanged );
+
+/*!
+ * Sets the LoRaWAN specification version to be used.
+ * 
+ * \warning This function should be used for ABP only. In case of OTA the version will be set automatically.
+ *
+ * \param[IN]     version             - LoRaWAN specification version to be used.
+ *
+ * \retval                            - Status of the operation
+ */
+LoRaMacCryptoStatus_t LoRaMacCryptoSetLrWanVersion( Version_t version );
 
 /*!
  * Restores the internal nvm context from passed pointer.
  *
- * \param[IN]     version          - LoRaWAN specification Version
  * \param[IN]     cryptoNmvCtx     - Pointer to non-volatile crypto module context to be restored.
  * \retval                         - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoRestoreNvmCtx( LoRaWANSpecVersion_t version, void* cryptoNvmCtx );
+LoRaMacCryptoStatus_t LoRaMacCryptoRestoreNvmCtx( void* cryptoNvmCtx );
 
 /*!
  * Returns a pointer to the internal non-volatile context.
  *
- * \param[IN]     version          - LoRaWAN specification Version
  * \param[IN]     cryptoNvmCtxSize - Size of the module non-volatile context
  * \retval                         - Points to a structure where the module store its non-volatile context
  */
-void* LoRaMacCryptoGetNvmCtx( LoRaWANSpecVersion_t version, size_t* cryptoNvmCtxSize );
+void* LoRaMacCryptoGetNvmCtx( size_t* cryptoNvmCtxSize );
+
+/*!
+ * Returns updated fCntID downlink counter value.
+ *
+ * \param[IN]     fCntID         - Frame counter identifier
+ * \param[IN]     maxFcntGap     - Maximum allowed frame counter difference (only necessary for L2 LW1.0.x)
+ * \param[IN]     frameFcnt      - Received frame counter (used to update current counter value)
+ * \param[OUT]    currentDown    - Current downlink counter value
+ * \retval                       - Status of the operation
+ */
+LoRaMacCryptoStatus_t LoRaMacCryptoGetFCntDown( FCntIdentifier_t fCntID, uint16_t maxFCntGap, uint32_t frameFcnt, uint32_t* currentDown );
+
+/*!
+ * Returns updated fCntUp uplink counter value.
+ *
+ * \param[IN]     currentUp      - Uplink counter value
+ * \retval                       - Status of the operation
+ */
+LoRaMacCryptoStatus_t LoRaMacCryptoGetFCntUp( uint32_t* currentUp );
+
+/*!
+ * Provides multicast context.
+ *
+ * \param[IN]     multicastList - Pointer to the multicast context list
+ *
+ * \retval                      - Status of the operation
+ */
+LoRaMacCryptoStatus_t LoRaMacCryptoSetMulticastReference( MulticastCtx_t* multicastList );
 
 /*!
  * Sets a key
  *
- * \param[IN]     version        - LoRaWAN specification Version
  * \param[IN]     keyID          - Key identifier
  * \param[IN]     key            - Key value (16 byte), if its a multicast key it must be encrypted with McKEKey
  * \retval                       - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoSetKey( LoRaWANSpecVersion_t version, KeyIdentifier_t keyID, uint8_t* key );
+LoRaMacCryptoStatus_t LoRaMacCryptoSetKey( KeyIdentifier_t keyID, uint8_t* key );
 
 /*!
  * Prepares the join-request message.
  * It computes the mic and add it to the message.
  *
- * \param[IN]     version        - LoRaWAN specification Version
  * \param[IN/OUT] macMsg         - Join-request message object
  * \retval                       - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoPrepareJoinRequest( LoRaWANSpecVersion_t version, LoRaMacMessageJoinRequest_t* macMsg );
+LoRaMacCryptoStatus_t LoRaMacCryptoPrepareJoinRequest( LoRaMacMessageJoinRequest_t* macMsg );
 
 /*!
  * Prepares a rejoin-request type 1 message.
  * It computes the mic and add it to the message.
  *
- * \param[IN]     version        - LoRaWAN specification Version
  * \param[IN/OUT] macMsg         - Rejoin message object
  * \retval                       - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoPrepareReJoinType1( LoRaWANSpecVersion_t version, LoRaMacMessageReJoinType1_t* macMsg );
+LoRaMacCryptoStatus_t LoRaMacCryptoPrepareReJoinType1( LoRaMacMessageReJoinType1_t* macMsg );
 
 /*!
  * Prepares a rejoin-request type 0 or 2 message.
  * It computes the mic and add it to the message.
  *
- * \param[IN]     version        - LoRaWAN specification Version
  * \param[IN/OUT] macMsg         - Rejoin message object
  * \retval                       - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoPrepareReJoinType0or2( LoRaWANSpecVersion_t version, LoRaMacMessageReJoinType0or2_t* macMsg );
+LoRaMacCryptoStatus_t LoRaMacCryptoPrepareReJoinType0or2( LoRaMacMessageReJoinType0or2_t* macMsg );
 
 /*!
  * Handles the join-accept message.
  * It decrypts the message, verifies the MIC and if successful derives the session keys.
  *
- * \param[IN]     version        - LoRaWAN specification Version
  * \param[IN]     joinReqType    - Type of last join-request or rejoin which triggered the join-accept response
  * \param[IN]     joinEUI        - Join server EUI (8 byte)
  * \param[IN/OUT] macMsg         - Join-accept message object
  * \retval                       - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoHandleJoinAccept( LoRaWANSpecVersion_t version, JoinReqIdentifier_t joinReqType, uint8_t* joinEUI, LoRaMacMessageJoinAccept_t* macMsg );
+LoRaMacCryptoStatus_t LoRaMacCryptoHandleJoinAccept( JoinReqIdentifier_t joinReqType, uint8_t* joinEUI, LoRaMacMessageJoinAccept_t* macMsg );
 
 /*!
  * Secures a message (encryption + integrity).
  *
- * \param[IN]     version         - LoRaWAN specification Version
  * \param[IN]     fCntUp          - Uplink sequence counter
  * \param[IN]     txDr            - Data rate used for the transmission
  * \param[IN]     txCh            - Index of the channel used for the transmission
  * \param[IN/OUT] macMsg          - Data message object
  * \retval                        - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoSecureMessage( LoRaWANSpecVersion_t version, uint32_t fCntUp, uint8_t txDr, uint8_t txCh, LoRaMacMessageData_t* macMsg );
+LoRaMacCryptoStatus_t LoRaMacCryptoSecureMessage( uint32_t fCntUp, uint8_t txDr, uint8_t txCh, LoRaMacMessageData_t* macMsg );
 
 /*!
  * Unsecures a message (decryption + integrity verification).
  *
- * \param[IN]     version         - LoRaWAN specification Version
  * \param[IN]     addrID          - Address identifier
  * \param[IN]     address         - Address
  * \param[IN]     fCntID          - Frame counter identifier
@@ -444,20 +341,31 @@ LoRaMacCryptoStatus_t LoRaMacCryptoSecureMessage( LoRaWANSpecVersion_t version, 
  * \param[IN/OUT] macMsg          - Data message object
  * \retval                        - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoUnsecureMessage( LoRaWANSpecVersion_t version, AddressIdentifier_t addrID, uint32_t address, FCntIdentifier_t fCntID, uint32_t fCntDown, LoRaMacMessageData_t* macMsg );
+LoRaMacCryptoStatus_t LoRaMacCryptoUnsecureMessage( AddressIdentifier_t addrID, uint32_t address, FCntIdentifier_t fCntID, uint32_t fCntDown, LoRaMacMessageData_t* macMsg );
 
 /*!
- * Derives the McKEKey from the AppKey or NwkKey.
+ * Derives the McRootKey from the GenAppKey or AppKey.
  *
- * McKEKey = aes128_encrypt(NwkKey or AppKey , nonce | DevEUI  | pad16)
+ * 1.0.x
+ * McRootKey = aes128_encrypt(GenAppKey , 0x00 | pad16)
  *
- * \param[IN]     version         - LoRaWAN specification Version
- * \param[IN]     keyID           - Key identifier of the root key to use to perform the derivation ( NwkKey or AppKey )
- * \param[IN]     nonce           - Nonce value ( nonce <= 15)
- * \param[IN]     devEUI          - DevEUI Value
+ * 1.1.x
+ * McRootKey = aes128_encrypt(AppKey , 0x20 | pad16)
+ *
+ * \param[IN]     keyID           - Key identifier of the root key to use to perform the derivation ( GenAppKey or AppKey )
  * \retval                        - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoDeriveMcKEKey( LoRaWANSpecVersion_t version, KeyIdentifier_t keyID, uint16_t nonce, uint8_t* devEUI );
+LoRaMacCryptoStatus_t LoRaMacCryptoDeriveMcRootKey( KeyIdentifier_t keyID );
+
+/*!
+ * Derives the McKEKey from the McRootKey.
+ *
+ * McKEKey = aes128_encrypt(McRootKey , 0x00  | pad16)
+ *
+ * \param[IN]     keyID           - Key identifier of the root key to use to perform the derivation ( McRootKey )
+ * \retval                        - Status of the operation
+ */
+LoRaMacCryptoStatus_t LoRaMacCryptoDeriveMcKEKey( KeyIdentifier_t keyID );
 
 /*!
  * Derives a Multicast group key pair ( McAppSKey, McNwkSKey ) from McKey
@@ -465,17 +373,15 @@ LoRaMacCryptoStatus_t LoRaMacCryptoDeriveMcKEKey( LoRaWANSpecVersion_t version, 
  * McAppSKey = aes128_encrypt(McKey, 0x01 | McAddr | pad16)
  * McNwkSKey = aes128_encrypt(McKey, 0x02 | McAddr | pad16)
  *
- * \param[IN]     version         - LoRaWAN specification Version
  * \param[IN]     addrID          - Address identifier to select the multicast group
  * \param[IN]     mcAddr          - Multicast group address (4 bytes)
  * \retval                        - Status of the operation
  */
-LoRaMacCryptoStatus_t LoRaMacCryptoDeriveMcSessionKeyPair( LoRaWANSpecVersion_t version, AddressIdentifier_t addrID, uint32_t mcAddr );
+LoRaMacCryptoStatus_t LoRaMacCryptoDeriveMcSessionKeyPair( AddressIdentifier_t addrID, uint32_t mcAddr );
 
 /*! \} addtogroup LORAMAC */
 
 #endif // __LORAMAC_CRYPTO_H__
-
 ```
 
 ## secure-element header
@@ -495,7 +401,7 @@ LoRaMacCryptoStatus_t LoRaMacCryptoDeriveMcSessionKeyPair( LoRaWANSpecVersion_t 
  *               \____ \| ___ |    (_   _) ___ |/ ___)  _ \
  *               _____) ) ____| | | || |_| ____( (___| | | |
  *              (______/|_____)_|_|_| \__)_____)\____)_| |_|
- *              (C)2013-2017 Semtech
+ *              (C)2013 Semtech
  *
  *               ___ _____ _   ___ _  _____ ___  ___  ___ ___
  *              / __|_   _/_\ / __| |/ / __/ _ \| _ \/ __| __|
@@ -519,6 +425,8 @@ LoRaMacCryptoStatus_t LoRaMacCryptoDeriveMcSessionKeyPair( LoRaWANSpecVersion_t 
 
 #include <stdint.h>
 #include "LoRaMacCrypto.h"
+
+#define SE_EUI_SIZE             16
 
 /*!
  * Return values.
@@ -560,103 +468,124 @@ typedef enum eSecureElementStatus
  * non volatile context have to be stored.
  *
  */
-typedef void ( *EventNvmCtxChanged )( void );
+typedef void ( *SecureElementNvmEvent )( void );
 
 /*!
  * Initialization of Secure Element driver
  *
- * \param[IN]     version                   - LoRaWAN specification Version
  * \param[IN]     seNvmCtxChanged           - Callback function which will be called  when the
  *                                            non-volatile context have to be stored.
  * \retval                                  - Status of the operation
  */
-SecureElementStatus_t SecureElementInit( LoRaWANSpecVersion_t version, EventNvmCtxChanged seNvmCtxChanged );
+SecureElementStatus_t SecureElementInit( SecureElementNvmEvent seNvmCtxChanged );
 
 /*!
  * Restores the internal nvm context from passed pointer.
  *
- * \param[IN]     version          - LoRaWAN specification Version
  * \param[IN]     seNvmCtx         - Pointer to non-volatile module context to be restored.
  * \retval                         - Status of the operation
  */
-SecureElementStatus_t SecureElementRestoreNvmCtx( LoRaWANSpecVersion_t version, void* seNvmCtx );
+SecureElementStatus_t SecureElementRestoreNvmCtx( void* seNvmCtx );
 
 /*!
  * Returns a pointer to the internal non-volatile context.
  *
- * \param[IN]     version         - LoRaWAN specification Version
  * \param[IN]     seNvmCtxSize    - Size of the module non volatile context
  * \retval                        - Points to a structure where the module store its non volatile context
  */
-void* SecureElementGetNvmCtx( LoRaWANSpecVersion_t version, size_t* seNvmCtxSize );
+void* SecureElementGetNvmCtx( size_t* seNvmCtxSize );
 
 /*!
  * Sets a key
  *
- * \param[IN]  version        - LoRaWAN specification Version
  * \param[IN]  keyID          - Key identifier
  * \param[IN]  key            - Key value
  * \retval                    - Status of the operation
  */
-SecureElementStatus_t SecureElementSetKey( LoRaWANSpecVersion_t version, KeyIdentifier_t keyID, uint8_t* key );
+SecureElementStatus_t SecureElementSetKey( KeyIdentifier_t keyID, uint8_t* key );
 
 /*!
- * Computes a CMAC
+ * Computes a CMAC of a message using provided initial Bx block
  *
- * \param[IN]  version        - LoRaWAN specification Version
+ * \param[IN]  micBxBuffer    - Buffer containing the initial Bx block
  * \param[IN]  buffer         - Data buffer
  * \param[IN]  size           - Data buffer size
  * \param[IN]  keyID          - Key identifier to determine the AES key to be used
  * \param[OUT] cmac           - Computed cmac
  * \retval                    - Status of the operation
  */
-SecureElementStatus_t SecureElementComputeAesCmac( LoRaWANSpecVersion_t version, uint8_t* buffer, uint16_t size, KeyIdentifier_t keyID, uint32_t* cmac );
+SecureElementStatus_t SecureElementComputeAesCmac( uint8_t* micBxBuffer, uint8_t* buffer, uint16_t size, KeyIdentifier_t keyID, uint32_t* cmac );
 
 /*!
  * Verifies a CMAC (computes and compare with expected cmac)
  *
- * \param[IN]  version        - LoRaWAN specification Version
  * \param[IN]  buffer         - Data buffer
  * \param[IN]  size           - Data buffer size
  * \param[in]  expectedCmac   - Expected cmac
  * \param[IN]  keyID          - Key identifier to determine the AES key to be used
  * \retval                    - Status of the operation
  */
-SecureElementStatus_t SecureElementVerifyAesCmac( LoRaWANSpecVersion_t version, uint8_t* buffer, uint16_t size, uint32_t expectedCmac, KeyIdentifier_t keyID );
+SecureElementStatus_t SecureElementVerifyAesCmac( uint8_t* buffer, uint16_t size, uint32_t expectedCmac, KeyIdentifier_t keyID );
 
 /*!
  * Encrypt a buffer
  *
- * \param[IN]  version        - LoRaWAN specification Version
  * \param[IN]  buffer         - Data buffer
  * \param[IN]  size           - Data buffer size
  * \param[IN]  keyID          - Key identifier to determine the AES key to be used
  * \param[OUT] encBuffer      - Encrypted buffer
  * \retval                    - Status of the operation
  */
-SecureElementStatus_t SecureElementAesEncrypt( LoRaWANSpecVersion_t version, uint8_t* buffer, uint16_t size, KeyIdentifier_t keyID, uint8_t* encBuffer );
+SecureElementStatus_t SecureElementAesEncrypt( uint8_t* buffer, uint16_t size, KeyIdentifier_t keyID, uint8_t* encBuffer );
 
 /*!
  * Derives and store a key
  *
- * \param[IN]  version        - LoRaWAN specification Version
+ * \param[IN]  version        - LoRaWAN specification version currently in use.
  * \param[IN]  input          - Input data from which the key is derived ( 16 byte )
  * \param[IN]  rootKeyID      - Key identifier of the root key to use to perform the derivation
  * \param[IN]  targetKeyID    - Key identifier of the key which will be derived
  * \retval                    - Status of the operation
  */
-SecureElementStatus_t SecureElementDeriveAndStoreKey( LoRaWANSpecVersion_t version, uint8_t* input, KeyIdentifier_t rootKeyID, KeyIdentifier_t targetKeyID );
+SecureElementStatus_t SecureElementDeriveAndStoreKey( Version_t version, uint8_t* input, KeyIdentifier_t rootKeyID, KeyIdentifier_t targetKeyID );
 
 /*!
  * Generates a random number
  *
- * \param[IN]  version        - LoRaWAN specification Version
  * \param[OUT] randomNum      - 32 bit random number
  * \retval                    - Status of the operation
  */
-SecureElementStatus_t SecureElementRandomNumber( LoRaWANSpecVersion_t version, uint32_t* randomNum );
+SecureElementStatus_t SecureElementRandomNumber( uint32_t* randomNum );
+
+/*!
+ * Sets the DevEUI
+ *
+ * \param[IN] devEui          - Pointer to the 16-byte devEUI
+ * \retval                    - Status of the operation
+ */
+SecureElementStatus_t SecureElementSetDevEui( uint8_t* devEui );
+
+/*!
+ * Gets the DevEUI
+ *
+ * \retval                    - Pointer to the 16-byte devEUI
+ */
+uint8_t* SecureElementGetDevEui( void );
+
+/*!
+ * Sets the JoinEUI
+ *
+ * \param[IN] joinEui         - Pointer to the 16-byte joinEui
+ * \retval                    - Status of the operation
+ */
+SecureElementStatus_t SecureElementSetJoinEui( uint8_t* joinEui );
+
+/*!
+ * Gets the DevEUI
+ *
+ * \retval                    - Pointer to the 16-byte joinEui
+ */
+uint8_t* SecureElementGetJoinEui( void );
 
 #endif //  __SECURE_ELEMENT_H__
-
-
 ```
