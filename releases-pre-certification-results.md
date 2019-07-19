@@ -32,7 +32,7 @@ The pre-certification tests have been run with a **NucleoL476** + **SX1261MBXBAS
 | CN470         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | No certification specification |
 | AS923         | <font color='green'>PASS</font> | [x] | [ ] | 0 | - |
 | KR920         | <font color='green'>PASS</font> | [x] | [ ] | 0 | - |
-| IN865         | *<font color='orange'>PASS</font>* | *[x]* | [ ] | 1 | See **Note 3** |
+| IN865         | *<font color='orange'>PASS</font>* | *[x]* | [ ] | 1 | See **Note 3** below |
 
 **Note 1**: *US915 Join procedure tests 2.1 and 2.2 **fail** due to the fact that the US915 region test specification hasn't yet been updated to be in sync with the latest regional parameters specification.  
 The issue is that the current released test specification mandates the tools to check that the end-device alternatively uses DR0 and DR4 to issue JoinReq frames while in the latest regional parameters specification the end-device can use other algorithms for the channels selection. The tool should only check that the end-device makes use of both datarates (DR0 and DR4) and not in which order.*
@@ -83,8 +83,9 @@ int main( void )
     ...
 }
 ```
-</details>
+</details>  
 
+  
 **Note 3**: On Redwoodcomm RWC5020A tool some tests for IN865 fail. Although a test house confirmed that the same failing tests were successful on their test setup.  
 
 The issue is currently under investigation.
