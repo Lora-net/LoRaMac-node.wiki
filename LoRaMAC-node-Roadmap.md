@@ -29,7 +29,7 @@ Please refer to [Releases pre-certification-results](https://github.com/Lora-net
 
 #### Release date
 
-* October 2019
+* November 2019
 
 #### Contents
 
