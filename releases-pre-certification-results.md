@@ -9,6 +9,31 @@ From now on we will run the pre-certification tests using the Redwoodcomm RWC502
 
 ## Releases
 
+### **Release Version 4.4.3**
+
+#### Release date
+
+2019-12-17
+
+#### LoRaWAN version
+1.0.3
+
+##### Pre-certification status
+
+The pre-certification tests have been run with a **NucleoL476** + **SX1261MBXBAS** platform using the **LoRaMac/classA** example.
+
+| Region        | Verdict       | RWC5020A  | LCTT  | # Test houses | Comments      |
+| ------------- |:-------------:|:---------:|:---------:|:-------------:|:--------------|
+| EU868         | <font color='green'>PASS</font> | [x] | [x] | 0 | - |
+| US915         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | - |
+| CN779         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | No certification specification |
+| EU433         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | No certification specification |
+| AU915         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | No certification specification |
+| CN470         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | No certification specification |
+| AS923         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | - |
+| KR920         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | - |
+| IN865         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | - |
+
 ### **Release Version 4.4.2**
 
 #### Release date
