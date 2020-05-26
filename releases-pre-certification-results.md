@@ -1,13 +1,39 @@
 # Releases pre-certification results
 
 ## Introduction
+
 Bellow one can find the pre-certification test results for a given release.
 
 Starting from release 4.4.2 the rule stating that a release only happened once 2 test houses confirmed the pre-certification results has been changed in order to speedup the release process.
 
-From now on we will run the pre-certification tests using the Redwoodcomm RWC5020A tool. Once the Alliance provides access to their pre-certification tool it will be used as well.
+The LoRa-Alliance pre-certification tool LCTT is the tool used to run the pre-certification tests.
 
 ## Releases
+
+### **Release Version 4.4.4**
+
+#### Release date
+
+2020-05-26
+
+#### LoRaWAN version
+1.0.3
+
+##### Pre-certification status
+
+The pre-certification tests are run with a **NucleoL476** + **SX1261MBXBAS** platform using the **LoRaMac/classA** example.
+
+| Region        | Verdict       | LCTT  | # Test houses | Comments      |
+| ------------- |:-------------:|:---------:|:-------------:|:--------------|
+| EU868         | <font color='green'>PASS</font> | [x] | 0 | - |
+| US915         | <font color='red'>Not tested</font> | [ ] | 0 | - |
+| CN779         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| EU433         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| AU915         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| CN470         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| AS923         | <font color='red'>Not tested</font> | [ ] | 0 | - |
+| KR920         | <font color='red'>Not tested</font> | [ ] | 0 | - |
+| IN865         | <font color='red'>Not tested</font> | [ ] | 0 | - |
 
 ### **Release Version 4.4.3**
 
