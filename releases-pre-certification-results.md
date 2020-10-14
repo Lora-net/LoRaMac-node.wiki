@@ -10,6 +10,32 @@ The LoRa-Alliance pre-certification tool LCTT is the tool used to run the pre-ce
 
 ## Releases
 
+### **Release Version 4.4.5**
+
+#### Release date
+
+2020-10-14
+
+#### LoRaWAN version
+
+1.0.3
+
+##### Pre-certification status
+
+The pre-certification tests are run with a **NucleoL476** + **SX1261MBXBAS** platform using the **LoRaMac/periodic-uplink-lpp** example.
+
+| Region        | Verdict       | LCTT  | # Test houses | Comments      |
+| ------------- |:-------------:|:---------:|:-------------:|:--------------|
+| EU868         | <font color='green'>PASS</font> | [x] | 0 | - |
+| US915         | <font color='red'>Not tested</font> | [ ] | 0 | - |
+| CN779         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| EU433         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| AU915         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| CN470         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| AS923         | <font color='red'>Not tested</font> | [ ] | 0 | - |
+| KR920         | <font color='red'>Not tested</font> | [ ] | 0 | - |
+| IN865         | <font color='red'>Not tested</font> | [ ] | 0 | - |
+
 ### **Release Version 4.4.4**
 
 #### Release date
@@ -17,6 +43,7 @@ The LoRa-Alliance pre-certification tool LCTT is the tool used to run the pre-ce
 2020-05-26
 
 #### LoRaWAN version
+
 1.0.3
 
 ##### Pre-certification status
@@ -42,6 +69,7 @@ The pre-certification tests are run with a **NucleoL476** + **SX1261MBXBAS** pla
 2019-12-17
 
 #### LoRaWAN version
+
 1.0.3
 
 ##### Pre-certification status
@@ -67,6 +95,7 @@ The pre-certification tests have been run with a **NucleoL476** + **SX1261MBXBAS
 2019-07-19
 
 #### LoRaWAN version
+
 1.0.3
 
 ##### Pre-certification status
@@ -148,6 +177,7 @@ The issue is currently under investigation.
 2018.03.07
 
 #### LoRaWAN version
+
 1.0.2 - Last version which is based on LoRaWAN v1.0.2
 
 ##### Pre-certification status
@@ -171,6 +201,7 @@ The issue is currently under investigation.
 2017.09.08
 
 #### LoRaWAN version
+
 1.0.2
 
 ##### Pre-certification status
@@ -194,6 +225,7 @@ The issue is currently under investigation.
 2017.04.19
 
 #### LoRaWAN version
+
 1.0.1 - Last version which is based on LoRaWAN v1.0.1
 
 ##### Pre-certification status
@@ -210,6 +242,7 @@ The issue is currently under investigation.
 2017.02.27
 
 #### LoRaWAN version
+
 1.0.1
 
 ##### Pre-certification status
@@ -226,6 +259,7 @@ The issue is currently under investigation.
 2016.06.22
 
 #### LoRaWAN version
+
 1.0.1
 
 ##### Pre-certification status
@@ -242,6 +276,7 @@ The issue is currently under investigation.
 2016.05.13
 
 #### LoRaWAN version
+
 1.0.0
 
 ##### Pre-certification status
