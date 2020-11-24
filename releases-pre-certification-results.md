@@ -10,6 +10,34 @@ The LoRa-Alliance pre-certification tool LCTT is the tool used to run the pre-ce
 
 ## Releases
 
+### **Pre-Release Version 4.5.0-rc.1**
+
+#### Release date
+
+2020-11-24
+
+#### LoRaWAN version
+
+1.0.4
+
+##### Pre-certification status
+
+The pre-certification tests are run with a **NucleoL073** + **SX1261MBXBAS** platform using the **LoRaMac/periodic-uplink-lpp** example.
+
+| Region        | Verdict       | LCTT (v3.0.0_R1)  | # Test houses | Comments      |
+| ------------- |:-------------:|:---------:|:-------------:|:--------------|
+| EU868         | <font color='green'>PASS</font> | [x] | 0 | - |
+| US915         | <font color='green'>PASS</font> | [x] | 0 | - |
+| CN779         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| EU433         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| AU915         | <font color='green'>PASS</font> | [x] | 0 | - |
+| CN470         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| AS923         | <font color='green'>PASS</font> | [x] | 0 | - |
+| KR920         | <font color='green'>PASS</font> | [x] | 0 | - |
+| IN865         | <font color='green'>PASS</font> | [x] | 0 | - |
+
+***
+
 ### **Release Version 4.4.5**
 
 #### Release date
@@ -35,6 +63,8 @@ The pre-certification tests are run with a **NucleoL476** + **SX1261MBXBAS** pla
 | AS923         | <font color='red'>Not tested</font> | [ ] | 0 | - |
 | KR920         | <font color='red'>Not tested</font> | [ ] | 0 | - |
 | IN865         | <font color='red'>Not tested</font> | [ ] | 0 | - |
+
+***
 
 ### **Release Version 4.4.4**
 
@@ -62,6 +92,8 @@ The pre-certification tests are run with a **NucleoL476** + **SX1261MBXBAS** pla
 | KR920         | <font color='red'>Not tested</font> | [ ] | 0 | - |
 | IN865         | <font color='red'>Not tested</font> | [ ] | 0 | - |
 
+***
+
 ### **Release Version 4.4.3**
 
 #### Release date
@@ -87,6 +119,8 @@ The pre-certification tests have been run with a **NucleoL476** + **SX1261MBXBAS
 | AS923         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | - |
 | KR920         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | - |
 | IN865         | <font color='red'>Not tested</font> | [ ] | [ ] | 0 | - |
+
+***
 
 ### **Release Version 4.4.2**
 
@@ -170,6 +204,8 @@ int main( void )
 
 The issue is currently under investigation.
 
+***
+
 ### **Release Version 4.4.1**
 
 #### Release date
@@ -193,6 +229,8 @@ The issue is currently under investigation.
 | AS923         | <font color='green'>PASS</font> | 2 | - |
 | KR920         | *<font color='orange'>PASS</font>* | 1 | - |
 | IN865         | <font color='green'>PASS</font> | 2 | - |
+
+***
 
 ### **Release Version 4.4.0**
 
@@ -218,6 +256,8 @@ The issue is currently under investigation.
 | KR920         | <font color='green'>PASS</font> | 2 | - |
 | IN865         | *<font color='orange'>PASS</font>* | 1 | No certification specification - tests based on EU868 certification |
 
+***
+
 ### **Release Version 4.3.2**
 
 #### Release date
@@ -234,6 +274,8 @@ The issue is currently under investigation.
 | ------------- |:-------------:|
 | EU868         | <font color='green'>PASS</font> |
 | US915         | <font color='green'>PASS</font> |
+
+***
 
 ### **Release Version 4.3.1**
 
@@ -252,6 +294,8 @@ The issue is currently under investigation.
 | EU868         | <font color='green'>PASS</font> |
 | US915         | <font color='green'>PASS</font> |
 
+***
+
 ### **Release Version 4.3.0**
 
 #### Release date
@@ -268,6 +312,8 @@ The issue is currently under investigation.
 | ------------- |:-------------:|
 | EU868         | <font color='green'>PASS</font> |
 | US915         | <font color='green'>PASS</font> |
+
+***
 
 ### **Release Version 4.2.0**
 
