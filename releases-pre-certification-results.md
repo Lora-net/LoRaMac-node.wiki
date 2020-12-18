@@ -84,10 +84,10 @@ The pre-certification tests are run with a **NucleoL073** + **SX1261MBXBAS** pla
 | ------------- |:-------------:|:---------:|:-------------:|:--------------|
 | EU868         | <font color='green'>PASS</font> | [x] | 0 | - |
 | US915         | <font color='green'>PASS</font> | [x] | 0 | - |
-| CN779         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
-| EU433         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| CN779         | <font color='red'>Not tested</font> | [ ] | 0 | No certification available |
+| EU433         | <font color='red'>Not tested</font> | [ ] | 0 | No certification available |
 | AU915         | <font color='green'>PASS</font> | [x] | 0 | - |
-| CN470         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
+| CN470         | <font color='red'>Not tested</font> | [ ] | 0 | No certification available |
 | AS923         | <font color='green'>PASS</font> | [x] | 0 | - |
 | KR920         | <font color='green'>PASS</font> | [x] | 0 | - |
 | IN865         | <font color='green'>PASS</font> | [x] | 0 | - |
