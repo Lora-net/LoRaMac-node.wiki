@@ -26,15 +26,15 @@ The pre-certification tests are run with a **NucleoL073** + **SX1261MBXBAS** pla
 
 | Region        | Verdict       | LCTT (v3.1.0_R1)  | # Test houses | Comments      |
 | ------------- |:-------------:|:---------:|:-------------:|:--------------|
-| EU868         | <font color='green'>PASS</font> | [ ] | 0 | - |
-| US915         | <font color='green'>PASS</font> | [ ] | 0 | - |
+| EU868         | <font color='green'>PASS</font> | [x] | 0 | - |
+| US915         | <font color='green'>PASS</font> | [x] | 0 | - |
 | CN779         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
 | EU433         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
-| AU915         | <font color='green'>PASS</font> | [ ] | 0 | - |
+| AU915         | <font color='green'>PASS</font> | [x] | 0 | - |
 | CN470         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
-| AS923         | <font color='green'>PASS</font> | [ ] | 0 | - |
-| KR920         | <font color='green'>PASS</font> | [ ] | 0 | - |
-| IN865         | <font color='green'>PASS</font> | [ ] | 0 | - |
+| AS923         | <font color='green'>PASS</font> | [x] | 0 | - |
+| KR920         | <font color='green'>PASS</font> | [x] | 0 | - |
+| IN865         | <font color='green'>PASS</font> | [x] | 0 | - |
 
 ***
 
@@ -82,15 +82,15 @@ The pre-certification tests are run with a **NucleoL073** + **SX1261MBXBAS** pla
 
 | Region        | Verdict       | LCTT (v3.1.0_R1)  | # Test houses | Comments      |
 | ------------- |:-------------:|:---------:|:-------------:|:--------------|
-| EU868         | <font color='green'>PASS</font> | [ ] | 0 | - |
-| US915         | <font color='green'>PASS</font> | [ ] | 0 | - |
+| EU868         | <font color='green'>PASS</font> | [x] | 2 | - |
+| US915         | <font color='green'>PASS</font> | [x] | 2 | - |
 | CN779         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
 | EU433         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
-| AU915         | <font color='green'>PASS</font> | [ ] | 0 | - |
+| AU915         | <font color='green'>PASS</font> | [x] | 2 | - |
 | CN470         | <font color='red'>Not tested</font> | [ ] | 0 | No certification specification |
-| AS923         | <font color='green'>PASS</font> | [ ] | 0 | - |
-| KR920         | <font color='green'>PASS</font> | [ ] | 0 | - |
-| IN865         | <font color='green'>PASS</font> | [ ] | 0 | - |
+| AS923         | <font color='green'>PASS</font> | [x] | 2 | - |
+| KR920         | <font color='green'>PASS</font> | [x] | 2 | - |
+| IN865         | <font color='green'>PASS</font> | [x] | 2 | - |
 
 ***
 
