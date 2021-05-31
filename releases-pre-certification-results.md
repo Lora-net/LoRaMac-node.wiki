@@ -10,6 +10,36 @@ The LoRa-Alliance pre-certification tool LCTT is the tool used to run the pre-ce
 
 ## Releases
 
+### **Release Version 4.5.2**
+
+#### Release date
+
+2021-05-28
+
+#### LoRaWAN version
+
+1.0.4
+
+##### Pre-certification status
+
+The pre-certification tests are run with a **NucleoL073** + **SX1261MBXBAS** platform using the **LoRaMac/periodic-uplink-lpp** example.
+
+The used LCTT version is v1.8.0 with technology package v3.2.0_R1. Class A and Class C support.
+
+| Region        | Class A  | Class B  | Class C  | Comments      |
+| ------------- |:--------:|:--------:|:--------:|:--------------|
+| EU868         | <font color='green'>PASS</font>     | N/A | <font color='green'>PASS</font>     | - |
+| US915         | <font color='green'>PASS</font>     | N/A | <font color='green'>PASS</font>     | - |
+| AU915         | <font color='red'>Not tested</font> | N/A | <font color='green'>PASS</font>     | - |
+| AS923         | <font color='red'>Not tested</font> | N/A | <font color='green'>PASS</font>     | - |
+| AS923-2       | <font color='red'>Not tested</font> | N/A | <font color='green'>PASS</font>     | - |
+| AS923-3       | <font color='red'>Not tested</font> | N/A | <font color='green'>PASS</font>     | - |
+| KR920         | <font color='red'>Not tested</font> | N/A | <font color='green'>PASS</font>     | - |
+| IN865         | <font color='red'>Not tested</font> | N/A | <font color='green'>PASS</font>     | - |
+| RU864         | <font color='red'>Not tested</font> | N/A | <font color='green'>PASS</font>     | - |
+
+***
+
 ### **Release Version 4.5.1**
 
 #### Release date
