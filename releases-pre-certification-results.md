@@ -4,11 +4,39 @@
 
 Bellow one can find the pre-certification test results for a given release.
 
-Starting from release 4.4.2 the rule stating that a release only happened once 2 test houses confirmed the pre-certification results has been changed in order to speedup the release process.
-
 The LoRa-Alliance pre-certification tool LCTT is the tool used to run the pre-certification tests.
 
 ## Releases
+
+### **Release Version 4.6.0**
+
+#### Release date
+
+2022-01-11
+
+#### LoRaWAN version
+
+[1.0.4](https://resources.lora-alliance.org/technical-specifications/ts001-1-0-4-lorawan-l2-1-0-4-specification) / [1.1.0](https://resources.lora-alliance.org/technical-specifications/lorawan-specification-v1-1) + [FCntDwn ERRATA](https://resources.lora-alliance.org/technical-specifications/fopts-encryption-usage-of-fcntdwn-errata-on-the-lorawan-l2-1-1-specification) - [RP2-1.0.1](https://resources.lora-alliance.org/technical-specifications/rp2-1-0-1-lorawan-regional-parameters)
+
+##### Pre-certification status
+
+The pre-certification tests are run with a **NucleoL476** + **SX1261MBXBAS** platform using the **LoRaMac/periodic-uplink-lpp** example.
+
+The used LCTT version is v1.10.0 with technology package v3.3.0_R1. Class A and Class C support.
+
+| Region        | Class A  | Class B  | Class C  | Comments      |
+| ------------- |:--------:|:--------:|:--------:|:--------------|
+| EU868         | <font color='green'>PASS</font>     | N/A | N/A | - |
+| US915         | <font color='red'>Not tested</font> | N/A | N/A | - |
+| AU915         | <font color='red'>Not tested</font> | N/A | N/A | - |
+| AS923         | <font color='red'>Not tested</font> | N/A | N/A | - |
+| AS923-2       | <font color='red'>Not tested</font> | N/A | N/A | - |
+| AS923-3       | <font color='red'>Not tested</font> | N/A | N/A | - |
+| KR920         | <font color='red'>Not tested</font> | N/A | N/A | - |
+| IN865         | <font color='red'>Not tested</font> | N/A | N/A | - |
+| RU864         | <font color='red'>Not tested</font> | N/A | N/A | - |
+
+***
 
 ### **Release Version 4.5.2**
 
