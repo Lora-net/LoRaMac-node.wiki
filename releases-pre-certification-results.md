@@ -8,6 +8,36 @@ The LoRa-Alliance pre-certification tool LCTT is the tool used to run the pre-ce
 
 ## Releases
 
+### **Release Version 4.7.0**
+
+#### Release date
+
+2022-12-09
+
+#### LoRaWAN version
+
+[1.0.4](https://resources.lora-alliance.org/technical-specifications/ts001-1-0-4-lorawan-l2-1-0-4-specification) / [1.1.0](https://resources.lora-alliance.org/technical-specifications/lorawan-specification-v1-1) + [FCntDwn ERRATA](https://resources.lora-alliance.org/technical-specifications/fopts-encryption-usage-of-fcntdwn-errata-on-the-lorawan-l2-1-1-specification) - [RP2-1.0.3](https://resources.lora-alliance.org/technical-specifications/rp2-1-0-3-lorawan-regional-parameters)
+
+##### Pre-certification status
+
+The pre-certification tests are run with a **NucleoL476** + **SX1261MBXBAS** platform using the **LoRaMac/periodic-uplink-lpp** example.
+
+The used LCTT version is v2.3.0 with technology package v3.8.0_R1. Class A, Class B and Class C support.
+
+| Region        | Class A  | Class B  | Class C  | Comments      |
+| ------------- |:--------:|:--------:|:--------:|:--------------|
+| EU868         | <font color='green'>PASS</font>     | <font color='green'>PASS</font> | <font color='green'>PASS</font> | - |
+| US915         | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | - |
+| AU915         | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | - |
+| AS923         | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | - |
+| AS923-2       | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | - |
+| AS923-3       | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | - |
+| KR920         | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | - |
+| IN865         | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | - |
+| RU864         | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | <font color='red'>Not tested</font> | - |
+
+***
+
 ### **Release Version 4.6.0**
 
 #### Release date
